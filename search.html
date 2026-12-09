@@ -3,48 +3,82 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>MovieFlex | Search</title>
-    <meta name="description" content="Search for movies using TMDB." />
+    <meta name="theme-color" content="#070a12" />
+    <meta name="color-scheme" content="dark" />
+    <title>Search Movies | MovieFlex</title>
+    <meta
+      name="description"
+      content="Search the MovieFlex catalogue by title to find ratings, release dates, and trailers for any movie in the TMDB library."
+    />
     <meta name="robots" content="index,follow" />
     <link rel="canonical" href="https://movieflex.ct.ws/search.html" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="MovieFlex" />
-    <meta property="og:title" content="MovieFlex | Search" />
-    <meta property="og:description" content="Search for movies using TMDB." />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="Search Movies | MovieFlex" />
+    <meta property="og:description" content="Search the MovieFlex catalogue by title to find ratings, release dates, and trailers." />
     <meta property="og:url" content="https://movieflex.ct.ws/search.html" />
     <meta property="og:image" content="https://movieflex.ct.ws/favicon.png" />
+    <meta property="og:image:alt" content="MovieFlex logo" />
     <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="MovieFlex | Search" />
-    <meta name="twitter:description" content="Search for movies using TMDB." />
+    <meta name="twitter:title" content="Search Movies | MovieFlex" />
+    <meta name="twitter:description" content="Search the MovieFlex catalogue by title to find ratings, release dates, and trailers." />
     <meta name="twitter:image" content="https://movieflex.ct.ws/favicon.png" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://image.tmdb.org" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap"
+    />
     <link rel="stylesheet" href="/src/css/main.css" />
   </head>
   <body data-page="search">
     <a class="skip-link" href="#main-content">Skip to content</a>
+    <noscript>
+      <p class="noscript">MovieFlex needs JavaScript to load movie data. Please enable JavaScript and reload the page.</p>
+    </noscript>
     <div id="app-shell">
       <header id="site-header"></header>
 
       <main id="main-content">
-        <section class="section search-section">
+        <section class="section search-section" aria-labelledby="search-title">
           <div class="container">
-            <h1 class="section__title">Search Movies</h1>
+            <div class="search-intro">
+              <p class="eyebrow">Search the catalogue</p>
+              <h1 id="search-title" class="section__title">Search movies</h1>
+              <p class="search-hint">
+                Type a title to find ratings, release dates, genres, and trailers. Results come straight from TMDB.
+              </p>
+            </div>
 
             <form id="search-form" class="search-form" role="search" aria-label="Movie search form">
-              <input
-                id="search-input"
-                type="search"
-                placeholder="Search by title..."
-                aria-label="Search movies"
-                required
-              />
+              <div class="search-field">
+                <span class="search-field__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <path d="m20 20-3.2-3.2"></path>
+                  </svg>
+                </span>
+                <input
+                  id="search-input"
+                  type="search"
+                  name="q"
+                  placeholder="Search by title, e.g. Dune"
+                  aria-label="Search movies"
+                  autocomplete="off"
+                  enterkeyhint="search"
+                  required
+                />
+              </div>
               <button type="submit" class="btn btn--primary">Search</button>
             </form>
 
-            <div class="ad-wrapper container">
+            <div class="ad-wrapper">
               <div class="ad-wrapper__label">Advertisement</div>
               <script type="text/javascript">
                 (function() {
@@ -85,10 +119,16 @@
               </script>
             </div>
 
+            <h2 class="sr-only">Search results</h2>
             <div id="search-state" class="state" aria-live="polite"></div>
             <div id="search-results" class="movie-grid"></div>
             <div class="section__actions">
-              <button id="search-load-more" class="btn btn--ghost load-more hidden" type="button">
+              <button
+                id="search-load-more"
+                class="btn btn--ghost load-more hidden"
+                type="button"
+                aria-label="Load more search results"
+              >
                 Load more
               </button>
             </div>

@@ -3,45 +3,106 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>MovieFlex | Discover Movies</title>
-    <meta name="description" content="Discover popular, now playing, and upcoming movies with MovieFlex." />
+    <meta name="theme-color" content="#070a12" />
+    <meta name="color-scheme" content="dark" />
+    <title>MovieFlex | Discover Popular, Now Playing &amp; Upcoming Movies</title>
+    <meta
+      name="description"
+      content="Explore trending, now playing, and upcoming movies with real-time ratings, release dates, and trailers. MovieFlex helps you find your next favorite film."
+    />
     <meta name="robots" content="index,follow" />
     <link rel="canonical" href="https://movieflex.ct.ws/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="MovieFlex" />
-    <meta property="og:title" content="MovieFlex | Discover Movies" />
-    <meta property="og:description" content="Discover popular, now playing, and upcoming movies with MovieFlex." />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="MovieFlex | Discover Popular, Now Playing &amp; Upcoming Movies" />
+    <meta
+      property="og:description"
+      content="Explore trending, now playing, and upcoming movies with real-time ratings, release dates, and trailers."
+    />
     <meta property="og:url" content="https://movieflex.ct.ws/" />
     <meta property="og:image" content="https://movieflex.ct.ws/favicon.png" />
+    <meta property="og:image:alt" content="MovieFlex logo" />
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content="MovieFlex | Discover Movies" />
-    <meta name="twitter:description" content="Discover popular, now playing, and upcoming movies with MovieFlex." />
+    <meta
+      name="twitter:description"
+      content="Explore trending, now playing, and upcoming movies with real-time ratings, release dates, and trailers."
+    />
     <meta name="twitter:image" content="https://movieflex.ct.ws/favicon.png" />
     <meta name="google-site-verification" content="V4_fvW-zg92U15IgNOUpo2Oy4AlVP-JNNlONOVbyXHQ" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://image.tmdb.org" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap"
+    />
     <link rel="stylesheet" href="/src/css/main.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "MovieFlex",
+        "url": "https://movieflex.ct.ws/",
+        "description": "Discover popular, now playing, and upcoming movies with real-time ratings, release dates, and trailers.",
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": {
+            "@type": "EntryPoint",
+            "urlTemplate": "https://movieflex.ct.ws/search.html?q={search_term_string}"
+          },
+          "query-input": "required name=search_term_string"
+        }
+      }
+    </script>
     <script src="https://5gvci.com/act/files/tag.min.js?z=11447715" data-cfasync="false" async></script>
     <script>(function(s){s.dataset.zone='11447719',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
   </head>
   <body data-page="home">
     <a class="skip-link" href="#main-content">Skip to content</a>
+    <noscript>
+      <p class="noscript">MovieFlex needs JavaScript to load movie data. Please enable JavaScript and reload the page.</p>
+    </noscript>
     <div id="app-shell">
       <header id="site-header"></header>
 
       <main id="main-content">
         <section class="hero" aria-labelledby="hero-title">
-          <div class="hero__overlay"></div>
+          <div class="hero__overlay" aria-hidden="true"></div>
           <div class="container hero__content">
             <p class="eyebrow">Your Daily Cinema Guide</p>
-            <h1 id="hero-title">Find Your Next Favorite Movie Tonight</h1>
-            <p>
-              Explore trending blockbusters, fresh releases, and upcoming gems with real-time data from
-              TMDB.
+            <h1 id="hero-title">Find your next favorite movie tonight</h1>
+            <p class="hero__lead">
+              Explore trending blockbusters, fresh releases, and upcoming gems with real-time data from TMDB.
             </p>
-            <a class="btn btn--primary" href="search.html">Search Movies</a>
+            <form class="hero-search" action="search.html" method="get" role="search" aria-label="Search movies">
+              <span class="hero-search__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <circle cx="11" cy="11" r="7"></circle>
+                  <path d="m20 20-3.2-3.2"></path>
+                </svg>
+              </span>
+              <input
+                type="search"
+                name="q"
+                placeholder="Search by title, e.g. Dune"
+                aria-label="Search movies by title"
+                autocomplete="off"
+                enterkeyhint="search"
+                required
+              />
+              <button type="submit" class="btn btn--primary">Search</button>
+            </form>
+            <nav class="hero__chips" aria-label="Movie collections">
+              <a href="#popular-title">Trending now</a>
+              <a href="#now-playing-title">In cinemas</a>
+              <a href="#upcoming-title">Coming soon</a>
+            </nav>
           </div>
         </section>
 
@@ -88,11 +149,21 @@
 
         <section class="section" aria-labelledby="popular-title">
           <div class="container">
-            <h2 id="popular-title" class="section__title">Popular Movies</h2>
+            <div class="section__header">
+              <div>
+                <h2 id="popular-title" class="section__title">Popular Movies</h2>
+                <p class="section__subtitle">The titles everyone is watching this week.</p>
+              </div>
+            </div>
             <div id="popular-state" class="state" aria-live="polite"></div>
             <div id="popular-grid" class="movie-grid"></div>
             <div class="section__actions">
-              <button id="popular-load-more" class="btn btn--ghost load-more hidden" type="button">
+              <button
+                id="popular-load-more"
+                class="btn btn--ghost load-more hidden"
+                type="button"
+                aria-label="Load more popular movies"
+              >
                 Load more
               </button>
             </div>
@@ -101,11 +172,21 @@
 
         <section class="section" aria-labelledby="now-playing-title">
           <div class="container">
-            <h2 id="now-playing-title" class="section__title">Latest / Now Playing</h2>
+            <div class="section__header">
+              <div>
+                <h2 id="now-playing-title" class="section__title">Latest / Now Playing</h2>
+                <p class="section__subtitle">Fresh releases currently showing in cinemas.</p>
+              </div>
+            </div>
             <div id="now-playing-state" class="state" aria-live="polite"></div>
             <div id="now-playing-grid" class="movie-grid"></div>
             <div class="section__actions">
-              <button id="now-playing-load-more" class="btn btn--ghost load-more hidden" type="button">
+              <button
+                id="now-playing-load-more"
+                class="btn btn--ghost load-more hidden"
+                type="button"
+                aria-label="Load more now playing movies"
+              >
                 Load more
               </button>
             </div>
@@ -155,11 +236,21 @@
 
         <section class="section" aria-labelledby="upcoming-title">
           <div class="container">
-            <h2 id="upcoming-title" class="section__title">Upcoming Movies</h2>
+            <div class="section__header">
+              <div>
+                <h2 id="upcoming-title" class="section__title">Upcoming Movies</h2>
+                <p class="section__subtitle">Coming soon to a screen near you — mark your calendar.</p>
+              </div>
+            </div>
             <div id="upcoming-state" class="state" aria-live="polite"></div>
             <div id="upcoming-grid" class="movie-grid"></div>
             <div class="section__actions">
-              <button id="upcoming-load-more" class="btn btn--ghost load-more hidden" type="button">
+              <button
+                id="upcoming-load-more"
+                class="btn btn--ghost load-more hidden"
+                type="button"
+                aria-label="Load more upcoming movies"
+              >
                 Load more
               </button>
             </div>

@@ -1,33 +1,49 @@
-import { formatDate, formatRating, truncateText } from "../utils/format";
+import { truncateText } from "../utils/format";
 import { getPosterSrcSet, getPosterUrl } from "../utils/images";
+
+const STAR_ICON = `
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M12 3.4l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.6l5.9-.9z" />
+  </svg>
+`;
 
 export function createMovieCard(movie) {
   const title = movie.title || movie.name || "Untitled";
-  const releaseDate = formatDate(movie.release_date || movie.first_air_date);
-  const rating = formatRating(movie.vote_average);
+  const releaseDate = movie.release_date || movie.first_air_date || "";
+  const year = /^\d{4}/.test(releaseDate) ? releaseDate.slice(0, 4) : "Year unknown";
+  const hasRating = Number(movie.vote_average) > 0;
+  const ratingBadge = hasRating
+    ? `<span class="movie-card__rating" aria-label="Rated ${Number(movie.vote_average).toFixed(1)} out of 10">${STAR_ICON}${Number(
+        movie.vote_average
+      ).toFixed(1)}</span>`
+    : "";
   const overview = truncateText(movie.overview, 82);
   const posterSrcSet = getPosterSrcSet(movie.poster_path);
 
   return `
     <article class="movie-card">
-      <a href="movie.html?id=${encodeURIComponent(movie.id)}" aria-label="View details for ${escapeHtml(title)}">
+      <div class="movie-card__media">
         <img
           class="movie-card__poster"
           src="${getPosterUrl(movie.poster_path)}"
           ${posterSrcSet ? `srcset="${posterSrcSet}"` : ""}
-          sizes="(max-width: 600px) 46vw, (max-width: 960px) 30vw, 220px"
+          sizes="(max-width: 560px) 46vw, (max-width: 860px) 30vw, (max-width: 1200px) 23vw, 220px"
+          width="500"
+          height="750"
           alt="${escapeHtml(title)} poster"
           loading="lazy"
           decoding="async"
         />
-      </a>
+        ${ratingBadge}
+      </div>
       <div class="movie-card__body">
-        <h3 class="movie-card__title">${escapeHtml(title)}</h3>
-        <div class="movie-card__meta">
-          <span>${escapeHtml(releaseDate)}</span>
-          <span>${escapeHtml(rating)}</span>
-        </div>
-        <p class="movie-card__meta">${escapeHtml(overview)}</p>
+        <h3 class="movie-card__title">
+          <a class="movie-card__link" href="movie.html?id=${encodeURIComponent(movie.id)}">${escapeHtml(title)}</a>
+        </h3>
+        <p class="movie-card__meta">
+          <span>${escapeHtml(year)}</span>
+        </p>
+        <p class="movie-card__overview">${escapeHtml(overview)}</p>
       </div>
     </article>
   `;

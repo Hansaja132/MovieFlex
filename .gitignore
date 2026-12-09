@@ -3,3 +3,5 @@ dist/
 .env
 .DS_Store
 .ftp-deploy-sync-state.json
+improvements.md
+nextSteps.md

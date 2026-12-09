@@ -3,51 +3,82 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>MovieFlex | Movie Details</title>
-    <meta name="description" content="Detailed movie information from TMDB." />
+    <meta name="theme-color" content="#070a12" />
+    <meta name="color-scheme" content="dark" />
+    <title>Movie Details &amp; Trailers | MovieFlex</title>
+    <meta
+      name="description"
+      content="View movie details on MovieFlex: ratings, release dates, trailers, and overviews. Open a title from search or browse lists to see full information."
+    />
     <meta name="robots" content="index,follow" />
     <link rel="canonical" href="https://movieflex.ct.ws/movie.html" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content="video.movie" />
     <meta property="og:site_name" content="MovieFlex" />
-    <meta property="og:title" content="MovieFlex | Movie Details" />
-    <meta property="og:description" content="Detailed movie information from TMDB." />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="Movie Details &amp; Trailers | MovieFlex" />
+    <meta
+      property="og:description"
+      content="View ratings, release dates, trailers, and overviews for movies on MovieFlex."
+    />
     <meta property="og:url" content="https://movieflex.ct.ws/movie.html" />
     <meta property="og:image" content="https://movieflex.ct.ws/favicon.png" />
+    <meta property="og:image:alt" content="MovieFlex logo" />
     <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="MovieFlex | Movie Details" />
-    <meta name="twitter:description" content="Detailed movie information from TMDB." />
+    <meta name="twitter:title" content="Movie Details &amp; Trailers | MovieFlex" />
+    <meta name="twitter:description" content="View ratings, release dates, trailers, and overviews for movies on MovieFlex." />
     <meta name="twitter:image" content="https://movieflex.ct.ws/favicon.png" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://image.tmdb.org" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap"
+    />
     <link rel="stylesheet" href="/src/css/main.css" />
   </head>
   <body data-page="movie">
     <a class="skip-link" href="#main-content">Skip to content</a>
+    <noscript>
+      <p class="noscript">MovieFlex needs JavaScript to load movie data. Please enable JavaScript and reload the page.</p>
+    </noscript>
     <div id="app-shell">
       <header id="site-header"></header>
 
       <main id="main-content">
-        <section id="movie-backdrop" class="movie-backdrop">
+        <section id="movie-backdrop" class="movie-backdrop" aria-hidden="true">
           <div class="movie-backdrop__overlay"></div>
         </section>
 
-        <section class="section movie-details">
+        <section class="section movie-details" aria-labelledby="movie-title">
           <div class="container">
+            <a class="back-link" href="index.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 12H5"></path>
+                <path d="m11 6-6 6 6 6"></path>
+              </svg>
+              Back to discover
+            </a>
+
             <div id="movie-state" class="state" aria-live="polite"></div>
 
             <article id="movie-details-card" class="movie-details-card hidden" aria-live="polite">
-              <img id="movie-poster" class="movie-details-card__poster" alt="Movie poster" />
+              <figure class="movie-details-card__poster-wrap">
+                <img id="movie-poster" class="movie-details-card__poster" alt="Movie poster" width="500" height="750" />
+              </figure>
 
               <div class="movie-details-card__content">
+                <p class="eyebrow">Movie details</p>
                 <h1 id="movie-title"></h1>
                 <p id="movie-overview" class="movie-details-card__overview"></p>
 
-                <ul class="movie-meta">
-                  <li><strong>Rating:</strong> <span id="movie-rating"></span></li>
-                  <li><strong>Release Date:</strong> <span id="movie-release-date"></span></li>
-                  <li><strong>Genres:</strong> <span id="movie-genres"></span></li>
+                <ul class="movie-meta" aria-label="Movie facts">
+                  <li><strong>Rating</strong> <span id="movie-rating"></span></li>
+                  <li><strong>Release Date</strong> <span id="movie-release-date"></span></li>
+                  <li><strong>Genres</strong> <span id="movie-genres"></span></li>
                 </ul>
 
                 <section class="movie-trailer" aria-labelledby="trailer-title">

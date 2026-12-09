@@ -5,29 +5,29 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#070a12" />
     <meta name="color-scheme" content="dark" />
-    <title>MovieFlex | Discover Popular, Now Playing &amp; Upcoming Movies</title>
+    <title>MovieFlex – Discover Trending, Latest &amp; Upcoming Movies</title>
     <meta
       name="description"
-      content="Explore trending, now playing, and upcoming movies with real-time ratings, release dates, and trailers. MovieFlex helps you find your next favorite film."
+      content="Discover trending, popular, now playing and upcoming movies on MovieFlex. View ratings, release dates, trailers and details, then search titles fast."
     />
     <meta name="robots" content="index,follow" />
     <link rel="canonical" href="https://movieflex.ct.ws/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="MovieFlex" />
     <meta property="og:locale" content="en_US" />
-    <meta property="og:title" content="MovieFlex | Discover Popular, Now Playing &amp; Upcoming Movies" />
+    <meta property="og:title" content="MovieFlex – Discover Trending, Latest &amp; Upcoming Movies" />
     <meta
       property="og:description"
-      content="Explore trending, now playing, and upcoming movies with real-time ratings, release dates, and trailers."
+      content="Discover trending, popular, now playing and upcoming movies on MovieFlex. View ratings, release dates, trailers and details, then search titles fast."
     />
     <meta property="og:url" content="https://movieflex.ct.ws/" />
     <meta property="og:image" content="https://movieflex.ct.ws/favicon.png" />
     <meta property="og:image:alt" content="MovieFlex logo" />
     <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="MovieFlex | Discover Movies" />
+    <meta name="twitter:title" content="MovieFlex – Discover Trending Movies &amp; New Releases" />
     <meta
       name="twitter:description"
-      content="Explore trending, now playing, and upcoming movies with real-time ratings, release dates, and trailers."
+      content="Discover trending, popular, now playing and upcoming movies. Check ratings, release dates, trailers and details on MovieFlex."
     />
     <meta name="twitter:image" content="https://movieflex.ct.ws/favicon.png" />
     <meta name="google-site-verification" content="V4_fvW-zg92U15IgNOUpo2Oy4AlVP-JNNlONOVbyXHQ" />
@@ -49,7 +49,7 @@
         "@type": "WebSite",
         "name": "MovieFlex",
         "url": "https://movieflex.ct.ws/",
-        "description": "Discover popular, now playing, and upcoming movies with real-time ratings, release dates, and trailers.",
+        "description": "Discover trending, popular, now playing and upcoming movies with ratings, release dates, trailers and details.",
         "potentialAction": {
           "@type": "SearchAction",
           "target": {
@@ -58,6 +58,15 @@
           },
           "query-input": "required name=search_term_string"
         }
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "MovieFlex",
+        "url": "https://movieflex.ct.ws/",
+        "logo": "https://movieflex.ct.ws/favicon.png"
       }
     </script>
     <script src="https://5gvci.com/act/files/tag.min.js?z=11447715" data-cfasync="false" async></script>
@@ -75,10 +84,10 @@
         <section class="hero" aria-labelledby="hero-title">
           <div class="hero__overlay" aria-hidden="true"></div>
           <div class="container hero__content">
-            <p class="eyebrow">Your Daily Cinema Guide</p>
-            <h1 id="hero-title">Find your next favorite movie tonight</h1>
+            <p class="eyebrow">Movie discovery hub</p>
+            <h1 id="hero-title">Find trending movies, new releases, and what to watch next</h1>
             <p class="hero__lead">
-              Explore trending blockbusters, fresh releases, and upcoming gems with real-time data from TMDB.
+              Discover popular, now playing, and upcoming movies with ratings, release dates, trailers, and details from TMDB.
             </p>
             <form class="hero-search" action="search.html" method="get" role="search" aria-label="Search movies">
               <span class="hero-search__icon" aria-hidden="true">
@@ -99,9 +108,9 @@
               <button type="submit" class="btn btn--primary">Search</button>
             </form>
             <nav class="hero__chips" aria-label="Movie collections">
-              <a href="#popular-title">Trending now</a>
-              <a href="#now-playing-title">In cinemas</a>
-              <a href="#upcoming-title">Coming soon</a>
+              <a href="#popular-title">Popular movies</a>
+              <a href="#now-playing-title">Latest &amp; now playing</a>
+              <a href="#upcoming-title">Upcoming releases</a>
             </nav>
           </div>
         </section>
@@ -152,7 +161,7 @@
             <div class="section__header">
               <div>
                 <h2 id="popular-title" class="section__title">Popular Movies</h2>
-                <p class="section__subtitle">The titles everyone is watching this week.</p>
+                <p class="section__subtitle">Trending and popular movies right now. Explore ratings, release dates, and trailers.</p>
               </div>
             </div>
             <div id="popular-state" class="state" aria-live="polite"></div>
@@ -174,8 +183,8 @@
           <div class="container">
             <div class="section__header">
               <div>
-                <h2 id="now-playing-title" class="section__title">Latest / Now Playing</h2>
-                <p class="section__subtitle">Fresh releases currently showing in cinemas.</p>
+                <h2 id="now-playing-title" class="section__title">Latest Movies &amp; Now Playing</h2>
+                <p class="section__subtitle">New releases and movies now playing. Find ratings, trailers, and movie details.</p>
               </div>
             </div>
             <div id="now-playing-state" class="state" aria-live="polite"></div>
@@ -238,8 +247,8 @@
           <div class="container">
             <div class="section__header">
               <div>
-                <h2 id="upcoming-title" class="section__title">Upcoming Movies</h2>
-                <p class="section__subtitle">Coming soon to a screen near you — mark your calendar.</p>
+                <h2 id="upcoming-title" class="section__title">Upcoming Movies &amp; New Releases</h2>
+                <p class="section__subtitle">Upcoming movie releases to watch for. Browse ratings, trailers, and release dates.</p>
               </div>
             </div>
             <div id="upcoming-state" class="state" aria-live="polite"></div>

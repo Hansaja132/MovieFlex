@@ -108,7 +108,7 @@ function updateMovieSeo(movie) {
   const pageTitle = `${title}${year ? ` (${year})` : ""} | MovieFlex`;
   const description = movie.overview
     ? truncateText(movie.overview, 155)
-    : `View the rating, release date, genres, and trailer for ${title} on MovieFlex.`;
+    : `View ratings, release dates, trailers, and details for ${title} on MovieFlex.`;
   const image = getBackdropUrl(movie.backdrop_path, "w1280");
   const canonicalUrl = `${window.location.origin}${window.location.pathname}?id=${encodeURIComponent(movie.id)}`;
 

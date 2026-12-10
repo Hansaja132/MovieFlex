@@ -179,6 +179,18 @@
     line-height: 1.4;
 }
 
+.movie-card__type {
+    padding: 0.1rem 0.45rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid rgba(242, 181, 58, 0.3);
+    background: rgba(242, 181, 58, 0.1);
+    color: var(--accent);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
 .movie-card__overview {
     margin: 0.1rem 0 0;
     color: var(--text-soft);
@@ -301,4 +313,89 @@
     align-items: center;
     min-height: 50px;
     width: 100%;
+}
+
+/* Search suggestions dropdown */
+.has-suggestions {
+    position: relative;
+    z-index: 25;
+}
+
+.search-suggestions {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    left: 0;
+    right: 0;
+    z-index: 40;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-strong);
+    background: rgba(14, 19, 34, 0.97);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+}
+
+.search-suggestions__list {
+    list-style: none;
+    margin: 0;
+    padding: 0.35rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+}
+
+.search-suggestion {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.45rem 0.65rem;
+    border-radius: var(--radius-sm);
+    color: var(--text-main);
+    text-decoration: none;
+    transition: background-color 140ms var(--ease);
+}
+
+.search-suggestion:hover,
+.search-suggestion:focus-visible,
+.search-suggestion.is-active {
+    background: rgba(242, 181, 58, 0.12);
+    outline: none;
+}
+
+.search-suggestion__poster {
+    width: 36px;
+    height: 54px;
+    border-radius: 6px;
+    object-fit: cover;
+    background: var(--surface-2);
+    flex-shrink: 0;
+}
+
+.search-suggestion__info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    min-width: 0;
+}
+
+.search-suggestion__title {
+    font-size: 0.94rem;
+    font-weight: 600;
+    color: var(--text-main);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.search-suggestion__meta {
+    font-size: 0.78rem;
+    color: var(--text-soft);
+}
+
+.search-suggestions__empty {
+    margin: 0;
+    padding: 0.85rem 1rem;
+    font-size: 0.88rem;
+    color: var(--text-soft);
 }

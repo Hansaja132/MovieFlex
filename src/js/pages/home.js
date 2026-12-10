@@ -1,5 +1,15 @@
-import { getNowPlayingMovies, getPopularMovies, getUpcomingMovies } from "../api/movies";
+import {
+  getAiringTodayShows,
+  getNowPlayingMovies,
+  getOnTheAirShows,
+  getPopularMovies,
+  getPopularShows,
+  getTopRatedMovies,
+  getTopRatedShows,
+  getUpcomingMovies
+} from "../api/movies";
 import { renderMovieGrid } from "../components/movieCard";
+import { attachSearchSuggestions } from "../components/searchSuggestions";
 import { clearState, setEmptyState, setErrorState, setLoadingState } from "../components/state";
 import { STATE_MESSAGES } from "../utils/messages";
 
@@ -10,7 +20,7 @@ const SECTIONS = [
     stateId: "popular-state",
     gridId: "popular-grid",
     buttonId: "popular-load-more",
-    loader: getPopularMovies,
+    loader: (page) => loadMixedMedia(getPopularMovies, getPopularShows, page),
     emptyMessage: STATE_MESSAGES.emptyPopular
   },
   {
@@ -18,7 +28,7 @@ const SECTIONS = [
     stateId: "now-playing-state",
     gridId: "now-playing-grid",
     buttonId: "now-playing-load-more",
-    loader: getNowPlayingMovies,
+    loader: (page) => loadMixedMedia(getNowPlayingMovies, getOnTheAirShows, page),
     emptyMessage: STATE_MESSAGES.emptyNowPlaying
   },
   {
@@ -26,12 +36,34 @@ const SECTIONS = [
     stateId: "upcoming-state",
     gridId: "upcoming-grid",
     buttonId: "upcoming-load-more",
-    loader: getUpcomingMovies,
+    loader: (page) => loadMixedMedia(getUpcomingMovies, getAiringTodayShows, page),
     emptyMessage: STATE_MESSAGES.emptyUpcoming
+  },
+  {
+    key: "recommended-movies",
+    stateId: "recommended-movies-state",
+    gridId: "recommended-movies-grid",
+    buttonId: "recommended-movies-load-more",
+    loader: getTopRatedMovies,
+    mediaType: "movie",
+    emptyMessage: STATE_MESSAGES.emptyRecommendedMovies
+  },
+  {
+    key: "recommended-shows",
+    stateId: "recommended-shows-state",
+    gridId: "recommended-shows-grid",
+    buttonId: "recommended-shows-load-more",
+    loader: getTopRatedShows,
+    mediaType: "tv",
+    emptyMessage: STATE_MESSAGES.emptyRecommendedShows
   }
 ];
 
 export async function initHomePage() {
+  const heroForm = document.querySelector(".hero-search");
+  const heroInput = heroForm?.querySelector('input[name="q"]');
+  attachSearchSuggestions(heroForm, heroInput);
+
   await Promise.all(SECTIONS.map((section) => renderSection(section)));
 }
 
@@ -64,7 +96,9 @@ async function renderSection(section) {
       return;
     }
 
-    renderMovieGrid(gridMount, movies.slice(0, SECTION_PAGE_SIZE));
+    renderMovieGrid(gridMount, movies.slice(0, SECTION_PAGE_SIZE), {
+      mediaType: section.mediaType || "movie"
+    });
     clearState(stateMount);
     toggleLoadMore(button, section.page, section.totalPages);
   } catch (error) {
@@ -88,7 +122,10 @@ async function loadMore(section) {
     const movies = data?.results || [];
 
     if (movies.length) {
-      renderMovieGrid(gridMount, movies.slice(0, SECTION_PAGE_SIZE), { append: true });
+      renderMovieGrid(gridMount, movies.slice(0, SECTION_PAGE_SIZE), {
+        append: true,
+        mediaType: section.mediaType || "movie"
+      });
     }
 
     clearState(stateMount);
@@ -103,4 +140,38 @@ function toggleLoadMore(button, page, totalPages) {
   const hasMore = page < totalPages;
   button.disabled = !hasMore;
   button.classList.toggle("hidden", !hasMore);
+}
+
+async function loadMixedMedia(movieLoader, showLoader, page) {
+  const [movieResult, showResult] = await Promise.allSettled([
+    movieLoader(page),
+    showLoader(page)
+  ]);
+
+  if (movieResult.status === "rejected" && showResult.status === "rejected") {
+    throw movieResult.reason || showResult.reason;
+  }
+
+  const movieData = movieResult.status === "fulfilled" ? movieResult.value : null;
+  const showData = showResult.status === "fulfilled" ? showResult.value : null;
+
+  const movies = (movieData?.results || []).map((item) => ({ ...item, media_type: "movie" }));
+  const shows = (showData?.results || []).map((item) => ({ ...item, media_type: "tv" }));
+
+  return {
+    results: interleaveLists(movies, shows),
+    total_pages: Math.max(movieData?.total_pages || 1, showData?.total_pages || 1)
+  };
+}
+
+function interleaveLists(first = [], second = []) {
+  const mixed = [];
+  const maxLength = Math.max(first.length, second.length);
+
+  for (let i = 0; i < maxLength; i += 1) {
+    if (i < first.length) mixed.push(first[i]);
+    if (i < second.length) mixed.push(second[i]);
+  }
+
+  return mixed;
 }

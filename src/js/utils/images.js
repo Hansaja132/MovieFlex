@@ -26,3 +26,7 @@ export function getBackdropSrcSet(path, sizes = ["w780", "w1280", "original"]) {
     })
     .join(", ");
 }
+
+export function getProviderLogoUrl(path, size = "w92") {
+  return path ? `${TMDB_IMAGE_BASE_URL}/${size}${path}` : "";
+}

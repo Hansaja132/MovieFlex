@@ -53,13 +53,13 @@
           <div class="container">
             <div class="search-intro">
               <p class="eyebrow">Search the catalogue</p>
-              <h1 id="search-title" class="section__title">Search movies</h1>
+              <h1 id="search-title" class="section__title">Search movies &amp; TV shows</h1>
               <p class="search-hint">
-                Search by title to find ratings, release dates, trailers, and movie details. Results are powered by TMDB.
+                Search by title to find ratings, release dates, trailers, and streaming options. Results are powered by TMDB.
               </p>
             </div>
 
-            <form id="search-form" class="search-form" role="search" aria-label="Movie search form">
+            <form id="search-form" class="search-form" role="search" aria-label="Movie and TV show search form">
               <div class="search-field">
                 <span class="search-field__icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
@@ -71,8 +71,8 @@
                   id="search-input"
                   type="search"
                   name="q"
-                  placeholder="Search by title, e.g. Dune"
-                  aria-label="Search movies"
+                  placeholder="Search movies &amp; TV shows, e.g. Dune"
+                  aria-label="Search movies and TV shows"
                   autocomplete="off"
                   enterkeyhint="search"
                   required
@@ -80,6 +80,18 @@
               </div>
               <button type="submit" class="btn btn--primary">Search</button>
             </form>
+
+            <div class="search-filters" role="group" aria-label="Search options">
+              <button type="button" class="search-filter is-active" data-filter="all" aria-pressed="true">
+                All
+              </button>
+              <button type="button" class="search-filter" data-filter="movie" aria-pressed="false">
+                Movies
+              </button>
+              <button type="button" class="search-filter" data-filter="tv" aria-pressed="false">
+                TV Shows
+              </button>
+            </div>
 
             <div class="ad-wrapper">
               <div class="ad-wrapper__label">Advertisement</div>

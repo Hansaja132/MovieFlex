@@ -71,7 +71,7 @@
               </figure>
 
               <div class="movie-details-card__content">
-                <p class="eyebrow">Movie details</p>
+                <p id="movie-eyebrow" class="eyebrow">Movie details</p>
                 <h1 id="movie-title"></h1>
                 <p id="movie-overview" class="movie-details-card__overview"></p>
 
@@ -80,6 +80,18 @@
                   <li><strong>Release Date</strong> <span id="movie-release-date"></span></li>
                   <li><strong>Genres</strong> <span id="movie-genres"></span></li>
                 </ul>
+
+                <section class="movie-providers" aria-labelledby="providers-title">
+                  <div class="movie-providers__header">
+                    <h2 id="providers-title">Where to Watch</h2>
+                    <div id="providers-controls" class="movie-providers__controls hidden">
+                      <label class="sr-only" for="providers-country">Country or region</label>
+                      <select id="providers-country" class="movie-providers__select" aria-label="Streaming region"></select>
+                    </div>
+                  </div>
+                  <div id="providers-state" class="state" aria-live="polite"></div>
+                  <div id="movie-providers" class="movie-providers__body"></div>
+                </section>
 
                 <section class="movie-trailer" aria-labelledby="trailer-title">
                   <div class="movie-trailer__header">
@@ -90,6 +102,29 @@
                 </section>
               </div>
             </article>
+          </div>
+        </section>
+
+        <section class="section movie-recommendations" aria-labelledby="recommendations-title">
+          <div class="container">
+            <div class="section__header">
+              <div>
+                <h2 id="recommendations-title" class="section__title">Recommended Movies &amp; Shows</h2>
+                <p class="section__subtitle">More movies and TV shows to watch next from TMDB.</p>
+              </div>
+            </div>
+
+            <div class="movie-recommendations__group">
+              <h3 class="movie-recommendations__subheading">Recommended Movies</h3>
+              <div id="rec-movies-state" class="state" aria-live="polite"></div>
+              <div id="rec-movies-grid" class="movie-grid"></div>
+            </div>
+
+            <div class="movie-recommendations__group">
+              <h3 class="movie-recommendations__subheading">Recommended Shows</h3>
+              <div id="rec-shows-state" class="state" aria-live="polite"></div>
+              <div id="rec-shows-grid" class="movie-grid"></div>
+            </div>
           </div>
         </section>
 

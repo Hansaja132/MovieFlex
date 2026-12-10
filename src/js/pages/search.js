@@ -1,11 +1,15 @@
-import { searchMovies } from "../api/movies";
+import { searchMovies, searchMulti, searchShows } from "../api/movies";
 import { renderMovieGrid } from "../components/movieCard";
+import { attachSearchSuggestions } from "../components/searchSuggestions";
 import { clearState, setEmptyState, setErrorState, setLoadingState } from "../components/state";
 import { STATE_MESSAGES } from "../utils/messages";
 import { getQueryParam, updateQueryParams } from "../utils/url";
 
 const SEARCH_PAGE_SIZE = 24;
+const VALID_FILTERS = new Set(["all", "movie", "tv"]);
+
 let currentQuery = "";
+let currentFilter = "all";
 let currentPage = 1;
 let totalPages = 1;
 
@@ -13,8 +17,35 @@ export function initSearchPage() {
   const form = document.getElementById("search-form");
   const input = document.getElementById("search-input");
   const loadMoreButton = document.getElementById("search-load-more");
+  const filterButtons = Array.from(document.querySelectorAll(".search-filter"));
 
   if (!form || !input) return;
+
+  const initialFilter = getQueryParam("filter");
+  currentFilter = VALID_FILTERS.has(initialFilter) ? initialFilter : "all";
+  syncFilterButtons(filterButtons, currentFilter);
+
+  attachSearchSuggestions(form, input, {
+    getFilter: () => currentFilter
+  });
+
+  filterButtons.forEach((button) => {
+    button.addEventListener("click", async () => {
+      const nextFilter = button.dataset.filter;
+      if (!VALID_FILTERS.has(nextFilter) || nextFilter === currentFilter) return;
+
+      currentFilter = nextFilter;
+      syncFilterButtons(filterButtons, currentFilter);
+      updateQueryParams({
+        q: input.value.trim() || null,
+        filter: currentFilter === "all" ? null : currentFilter
+      });
+
+      if (input.value.trim()) {
+        await runSearch(input.value.trim(), { append: false });
+      }
+    });
+  });
 
   if (loadMoreButton) {
     loadMoreButton.addEventListener("click", async () => {
@@ -27,7 +58,10 @@ export function initSearchPage() {
 
     const query = input.value.trim();
     await runSearch(query, { append: false });
-    updateQueryParams({ q: query || null });
+    updateQueryParams({
+      q: query || null,
+      filter: currentFilter === "all" ? null : currentFilter
+    });
   });
 
   const initialQuery = getQueryParam("q") || "";
@@ -38,6 +72,14 @@ export function initSearchPage() {
   } else {
     setEmptyState(document.getElementById("search-state"), STATE_MESSAGES.promptSearch);
   }
+}
+
+function syncFilterButtons(buttons, activeFilter) {
+  buttons.forEach((button) => {
+    const isActive = button.dataset.filter === activeFilter;
+    button.classList.toggle("is-active", isActive);
+    button.setAttribute("aria-pressed", isActive ? "true" : "false");
+  });
 }
 
 async function runSearch(query, { append }) {
@@ -65,11 +107,21 @@ async function runSearch(query, { append }) {
   setLoadingState(stateMount, STATE_MESSAGES.loadingSearch(query));
 
   try {
-    const data = await searchMovies(query, currentPage);
-    const movies = data?.results || [];
+    const loader =
+      currentFilter === "movie"
+        ? searchMovies
+        : currentFilter === "tv"
+          ? searchShows
+          : searchMulti;
+    const data = await loader(query, currentPage);
+    const rawResults = data?.results || [];
+    const items =
+      currentFilter === "all"
+        ? rawResults.filter((item) => item.media_type === "movie" || item.media_type === "tv")
+        : rawResults;
     totalPages = data?.total_pages || 1;
 
-    if (!movies.length) {
+    if (!items.length) {
       if (append) {
         clearState(stateMount);
         toggleLoadMore(loadMoreButton, currentPage, currentPage);
@@ -81,7 +133,11 @@ async function runSearch(query, { append }) {
       return;
     }
 
-    renderMovieGrid(gridMount, movies.slice(0, SEARCH_PAGE_SIZE), { append });
+    const defaultMediaType = currentFilter === "tv" ? "tv" : "movie";
+    renderMovieGrid(gridMount, items.slice(0, SEARCH_PAGE_SIZE), {
+      append,
+      mediaType: defaultMediaType
+    });
     clearState(stateMount);
     toggleLoadMore(loadMoreButton, currentPage, totalPages);
   } catch (error) {

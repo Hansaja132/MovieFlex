@@ -89,7 +89,7 @@
             <p class="hero__lead">
               Discover popular, now playing, and upcoming movies with ratings, release dates, trailers, and details from TMDB.
             </p>
-            <form class="hero-search" action="search.html" method="get" role="search" aria-label="Search movies">
+            <form class="hero-search" action="search.html" method="get" role="search" aria-label="Search movies and TV shows">
               <span class="hero-search__icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
                   <circle cx="11" cy="11" r="7"></circle>
@@ -99,18 +99,20 @@
               <input
                 type="search"
                 name="q"
-                placeholder="Search by title, e.g. Dune"
-                aria-label="Search movies by title"
+                placeholder="Search movies &amp; TV shows, e.g. Dune"
+                aria-label="Search movies and TV shows by title"
                 autocomplete="off"
                 enterkeyhint="search"
                 required
               />
               <button type="submit" class="btn btn--primary">Search</button>
             </form>
-            <nav class="hero__chips" aria-label="Movie collections">
-              <a href="#popular-title">Popular movies</a>
-              <a href="#now-playing-title">Latest &amp; now playing</a>
-              <a href="#upcoming-title">Upcoming releases</a>
+            <nav class="hero__chips" aria-label="Movie and show collections">
+              <a href="#popular-title">Popular movies &amp; shows</a>
+              <a href="#now-playing-title">Latest movies &amp; shows</a>
+              <a href="#upcoming-title">Upcoming &amp; airing</a>
+              <a href="#recommended-movies-title">Recommended movies</a>
+              <a href="#recommended-shows-title">Recommended shows</a>
             </nav>
           </div>
         </section>
@@ -160,8 +162,8 @@
           <div class="container">
             <div class="section__header">
               <div>
-                <h2 id="popular-title" class="section__title">Popular Movies</h2>
-                <p class="section__subtitle">Trending and popular movies right now. Explore ratings, release dates, and trailers.</p>
+                <h2 id="popular-title" class="section__title">Popular Movies &amp; Shows</h2>
+                <p class="section__subtitle">Trending and popular movies and TV shows right now. Explore ratings, release dates, and trailers.</p>
               </div>
             </div>
             <div id="popular-state" class="state" aria-live="polite"></div>
@@ -183,8 +185,8 @@
           <div class="container">
             <div class="section__header">
               <div>
-                <h2 id="now-playing-title" class="section__title">Latest Movies &amp; Now Playing</h2>
-                <p class="section__subtitle">New releases and movies now playing. Find ratings, trailers, and movie details.</p>
+                <h2 id="now-playing-title" class="section__title">Latest Movies &amp; Shows</h2>
+                <p class="section__subtitle">Movies now playing and TV shows currently on the air. Find ratings, trailers, and streaming options.</p>
               </div>
             </div>
             <div id="now-playing-state" class="state" aria-live="polite"></div>
@@ -247,8 +249,8 @@
           <div class="container">
             <div class="section__header">
               <div>
-                <h2 id="upcoming-title" class="section__title">Upcoming Movies &amp; New Releases</h2>
-                <p class="section__subtitle">Upcoming movie releases to watch for. Browse ratings, trailers, and release dates.</p>
+                <h2 id="upcoming-title" class="section__title">Upcoming Movies &amp; Airing Shows</h2>
+                <p class="section__subtitle">Upcoming movie releases and TV shows airing today. Browse ratings, trailers, and release dates.</p>
               </div>
             </div>
             <div id="upcoming-state" class="state" aria-live="polite"></div>
@@ -259,6 +261,52 @@
                 class="btn btn--ghost load-more hidden"
                 type="button"
                 aria-label="Load more upcoming movies"
+              >
+                Load more
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="recommended-movies-title">
+          <div class="container">
+            <div class="section__header">
+              <div>
+                <h2 id="recommended-movies-title" class="section__title">Recommended Movies</h2>
+                <p class="section__subtitle">Top-rated and audience-recommended films on TMDB.</p>
+              </div>
+            </div>
+            <div id="recommended-movies-state" class="state" aria-live="polite"></div>
+            <div id="recommended-movies-grid" class="movie-grid"></div>
+            <div class="section__actions">
+              <button
+                id="recommended-movies-load-more"
+                class="btn btn--ghost load-more hidden"
+                type="button"
+                aria-label="Load more recommended movies"
+              >
+                Load more
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="recommended-shows-title">
+          <div class="container">
+            <div class="section__header">
+              <div>
+                <h2 id="recommended-shows-title" class="section__title">Recommended Shows</h2>
+                <p class="section__subtitle">Top-rated TV series and must-watch shows from TMDB.</p>
+              </div>
+            </div>
+            <div id="recommended-shows-state" class="state" aria-live="polite"></div>
+            <div id="recommended-shows-grid" class="movie-grid"></div>
+            <div class="section__actions">
+              <button
+                id="recommended-shows-load-more"
+                class="btn btn--ghost load-more hidden"
+                type="button"
+                aria-label="Load more recommended shows"
               >
                 Load more
               </button>

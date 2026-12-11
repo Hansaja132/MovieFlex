@@ -7,10 +7,18 @@ const STAR_ICON = `
   </svg>
 `;
 
-export function createMovieCard(movie) {
+export function createMovieCard(movie, { mediaType = "movie" } = {}) {
+  const resolvedType =
+    movie.media_type === "tv" || movie.media_type === "movie"
+      ? movie.media_type
+      : movie.first_air_date && !movie.release_date
+        ? "tv"
+        : mediaType;
   const title = movie.title || movie.name || "Untitled";
   const releaseDate = movie.release_date || movie.first_air_date || "";
   const year = /^\d{4}/.test(releaseDate) ? releaseDate.slice(0, 4) : "Year unknown";
+  const typeLabel = resolvedType === "tv" ? '<span class="movie-card__type">TV Show</span>' : "";
+  const detailUrl = `movie.html?id=${encodeURIComponent(movie.id)}${resolvedType === "tv" ? "&type=tv" : ""}`;
   const hasRating = Number(movie.vote_average) > 0;
   const ratingBadge = hasRating
     ? `<span class="movie-card__rating" aria-label="Rated ${Number(movie.vote_average).toFixed(1)} out of 10">${STAR_ICON}${Number(
@@ -38,10 +46,11 @@ export function createMovieCard(movie) {
       </div>
       <div class="movie-card__body">
         <h3 class="movie-card__title">
-          <a class="movie-card__link" href="movie.html?id=${encodeURIComponent(movie.id)}">${escapeHtml(title)}</a>
+          <a class="movie-card__link" href="${detailUrl}">${escapeHtml(title)}</a>
         </h3>
         <p class="movie-card__meta">
           <span>${escapeHtml(year)}</span>
+          ${typeLabel}
         </p>
         <p class="movie-card__overview">${escapeHtml(overview)}</p>
       </div>
@@ -49,7 +58,7 @@ export function createMovieCard(movie) {
   `;
 }
 
-export function renderMovieGrid(mount, movies = [], { append = false } = {}) {
+export function renderMovieGrid(mount, movies = [], { append = false, mediaType = "movie" } = {}) {
   if (!mount) return;
 
   if (!movies.length) {
@@ -57,7 +66,7 @@ export function renderMovieGrid(mount, movies = [], { append = false } = {}) {
     return;
   }
 
-  const markup = movies.map((movie) => createMovieCard(movie)).join("");
+  const markup = movies.map((movie) => createMovieCard(movie, { mediaType })).join("");
   if (append) {
     mount.insertAdjacentHTML("beforeend", markup);
   } else {
